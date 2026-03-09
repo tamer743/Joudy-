@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jody Only</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: radial-gradient(circle, #330000 0%, #000000 100%); color: #fff; font-family: 'Noto Kufi Arabic', sans-serif; }
+        
+        .main-card { 
+            background: rgba(0, 0, 0, 0.8); padding: 30px; border-radius: 30px; 
+            border: 2px solid #ff0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.4); 
+            width: 90%; max-width: 600px; 
+            display: flex; gap: 25px; align-items: center;
+        }
+
+        .left-side { flex: 1; }
+        
+        /* صورة مربعة أصغر */
+        .right-side { flex: 0 0 150px; }
+        .cover-box { width: 150px; height: 150px; border-radius: 15px; border: 2px solid #ff4d4d; object-fit: cover; }
+
+        .title { font-family: 'Dancing Script', cursive; font-size: 2rem; color: #ff4d4d; margin-bottom: 5px; }
+        .message-jody { font-size: 1rem; margin-bottom: 10px; line-height: 1.5; }
+        .song-name { font-size: 0.9rem; color: #ff4d4d; margin-bottom: 15px; font-weight: bold; }
+
+        .lyrics { height: 100px; overflow: hidden; margin: 15px 0; font-size: 1rem; position: relative; }
+        .line { opacity: 0; transition: 0.6s; position: absolute; width: 100%; }
+        .active { opacity: 1; transform: scale(1.05); text-shadow: 0 0 5px #ff4d4d; }
+
+        .play-btn { background: transparent; border: 2px solid #ff4d4d; color: #ff4d4d; padding: 8px 25px; font-weight: bold; border-radius: 50px; cursor: pointer; transition: 0.4s; font-family: 'Dancing Script', cursive; margin-top: 10px; }
+        .play-btn:hover { background: #ff4d4d; color: #000; box-shadow: 0 0 20px #ff4d4d; }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="left-side">
+            <div class="title">To Jody...</div>
+            <div class="message-jody">
+                إنتي الأهم منهم كلهم..<br>
+                وإنتي اللي أنا عايزه من الكون ده كله
+            </div>
+            <div class="song-name">James Dean - أمير عيد</div>
+            
+            <div class="lyrics" id="lyrics-box">
+                <p class="line" data-time="0">أنا وهي عايشين في فيلم السيما</p>
+                <p class="line" data-time="4">الصورة الـ retro والألوان جميلة</p>
+                <p class="line" data-time="8">متمردين ع الفاضي بدون قضية</p>
+                <p class="line" data-time="12">بندوس بنزين جامد عشان نهرب من الدنيا ديه</p>
+                <p class="line" data-time="16">معاكي بنسى أنا مين.. بحس إني James Dean</p>
+            </div>
+            <button class="play-btn" onclick="togglePlay()">Play Our Vibe</button>
+        </div>
+
+        <div class="right-side">
+            <img src="https://i.scdn.co/image/ab67616d0000b2730248432b4b45564273200780" class="cover-box" alt="Cover">
+        </div>
+
+        <audio id="mySong"><source src="song.mp3" type="audio/mpeg"></audio>
+    </div>
+
+    <script>
+        var song = document.getElementById("mySong");
+        var lines = document.querySelectorAll(".line");
+        function togglePlay() { song.paused ? song.play() : song.pause(); }
+        song.addEventListener("timeupdate", () => {
+            lines.forEach(line => {
+                if (song.currentTime >= line.dataset.time) {
+                    lines.forEach(l => l.classList.remove("active"));
+                    line.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
